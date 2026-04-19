@@ -152,18 +152,21 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-background p-8">
-      <div className="max-w-4xl mx-auto space-y-6">
-        {/* Header */}
-        <div className="text-center space-y-2">
+    <div className="min-h-screen bg-background">
+      {/* Sticky transparent header */}
+      <header className="sticky top-0 z-50 backdrop-blur-sm bg-background/80 border-b">
+        <div className="max-w-4xl mx-auto py-4 px-8 text-center space-y-1">
           <h1 className="text-2xl font-semibold">
             Emotion Trajectory Visualizer
           </h1>
-          <p className="text-muted-foreground">
+          <p className="text-muted-foreground text-sm">
             Enter a prompt and watch how emotional content evolves during
             generation. Click on the chart to highlight tokens.
           </p>
         </div>
+      </header>
+
+      <div className="max-w-4xl mx-auto px-8 py-6 space-y-6">
 
         {/* Prompt Input */}
         <div className="space-y-2">
