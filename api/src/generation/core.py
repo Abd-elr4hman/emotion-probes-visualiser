@@ -1,6 +1,6 @@
 """Core generation logic — pure sync, CPU-heavy work happens here."""
-from pathlib import Path
 from typing import Generator
+from importlib.resources import files
 import json
 
 import torch
@@ -12,7 +12,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 # -----------------------------------------------------------------------------
 
 MODEL_NAME = "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
-VECTORS_DIR = Path(__file__).parent.parent.parent.parent.parent / "emoj-poc" / "data" / "vectors"
+VECTORS_DIR = files("src.vectors")
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
 # -----------------------------------------------------------------------------
