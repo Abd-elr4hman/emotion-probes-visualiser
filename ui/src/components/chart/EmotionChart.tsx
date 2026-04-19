@@ -16,16 +16,30 @@ interface EmotionChartProps {
   onSelectIndex?: (index: number | null) => void
 }
 
-const COLORS = [
-  "#ef4444", // red
-  "#3b82f6", // blue
-  "#22c55e", // green
-  "#f59e0b", // amber
-  "#8b5cf6", // violet
-  "#ec4899", // pink
-  "#06b6d4", // cyan
-  "#f97316", // orange
-]
+const EMOTION_COLORS: Record<string, string> = {
+  desperate: "#dc2626",    // red-600
+  calm: "#3b82f6",         // blue-500
+  hopeful: "#22c55e",      // green-500
+  satisfied: "#84cc16",    // lime-500
+  afraid: "#7c3aed",       // violet-600
+  loving: "#ec4899",       // pink-500
+  confident: "#f59e0b",    // amber-500
+  grateful: "#14b8a6",     // teal-500
+  proud: "#eab308",        // yellow-500
+  playful: "#f97316",      // orange-500
+  surprised: "#06b6d4",    // cyan-500
+  reflective: "#6366f1",   // indigo-500
+  gloomy: "#64748b",       // slate-500
+  obstinate: "#78716c",    // stone-500
+  angry: "#ef4444",        // red-500
+  anxious: "#a855f7",      // purple-500
+  frustrated: "#f43f5e",   // rose-500
+  guilty: "#8b5cf6",       // violet-500
+}
+
+const getEmotionColor = (emotion: string): string => {
+  return EMOTION_COLORS[emotion] || "#94a3b8" // slate-400 fallback
+}
 
 export function EmotionChart({
   data,
@@ -157,7 +171,8 @@ export function EmotionChart({
           )}
 
           {/* Lines for each emotion */}
-          {displayEmotions.map((emotion, emotionIdx) => {
+          {displayEmotions.map((emotion) => {
+            const color = getEmotionColor(emotion)
             const points = data
               .map((d, i) => `${xScale(i)},${yScale(d.scores[emotion] || 0)}`)
               .join(" ")
@@ -166,7 +181,7 @@ export function EmotionChart({
                 <polyline
                   points={points}
                   fill="none"
-                  stroke={COLORS[emotionIdx % COLORS.length]}
+                  stroke={color}
                   strokeWidth={2}
                   strokeLinejoin="round"
                 />
@@ -176,7 +191,7 @@ export function EmotionChart({
                     cx={xScale(selectedIndex)}
                     cy={yScale(data[selectedIndex].scores[emotion] || 0)}
                     r={5}
-                    fill={COLORS[emotionIdx % COLORS.length]}
+                    fill={color}
                     stroke="white"
                     strokeWidth={2}
                   />
@@ -186,7 +201,7 @@ export function EmotionChart({
                   cx={xScale(data.length - 1)}
                   cy={yScale(data[data.length - 1].scores[emotion] || 0)}
                   r={4}
-                  fill={COLORS[emotionIdx % COLORS.length]}
+                  fill={color}
                 />
               </g>
             )
@@ -196,11 +211,11 @@ export function EmotionChart({
 
       {/* Fixed legend */}
       <div className="shrink-0 p-2" style={{ width: legendWidth }}>
-        {displayEmotions.map((emotion, i) => (
+        {displayEmotions.map((emotion) => (
           <div key={emotion} className="flex items-center gap-2 text-xs">
             <div
               className="w-3 h-3 rounded-sm"
-              style={{ backgroundColor: COLORS[i % COLORS.length] }}
+              style={{ backgroundColor: getEmotionColor(emotion) }}
             />
             <span>{emotion}</span>
           </div>
